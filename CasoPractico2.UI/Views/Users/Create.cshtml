@@ -1,0 +1,66 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.UserDto
+
+@{
+    ViewBag.Title = "Crear Usuarios";
+}
+
+<h2>Crear</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="row">
+        <div class="col-md-8">
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Username, new { @class = "form-label" })
+        @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Email, new { @class = "form-label" })
+        @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.PasswordHash, new { @class = "form-label" })
+        @Html.EditorFor(model => model.PasswordHash, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.PasswordHash, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.RoleID, new { @class = "form-label" })
+        @Html.DropDownListFor(model => model.RoleID, (SelectList)ViewBag.RoleID, "-- Seleccione --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.RoleID, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        <div class="form-check">
+            @Html.CheckBox("IsActive", Model.IsActive ?? false, new { @class = "form-check-input" })
+            @Html.LabelFor(model => model.IsActive, new { @class = "form-check-label" })
+        </div>
+        @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.LastModified, new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.LastModified, new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(model => model.LastModified, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.ModifiedBy, new { @class = "form-label" })
+        @Html.EditorFor(model => model.ModifiedBy, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.ModifiedBy, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.LastModifiedBy, new { @class = "form-label" })
+        @Html.EditorFor(model => model.LastModifiedBy, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.LastModifiedBy, "", new { @class = "text-danger" })
+    </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

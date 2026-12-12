@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CasoPractico2.Abstracciones.Modelos.Operaciones.NotificationDto>
+
+@{
+    ViewBag.Title = "Notificaciones";
+}
+
+<h2>Notificaciones</h2>
+
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Crear nuevo", "Create", null, new { @class = "btn btn-primary" })
+    }
+</p>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.id)</th>
+                <th>@Html.DisplayNameFor(model => model.user_id)</th>
+                <th>@Html.DisplayNameFor(model => model.message)</th>
+                <th>@Html.DisplayNameFor(model => model.is_read)</th>
+                <th>@Html.DisplayNameFor(model => model.created_at)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                <td>@Html.DisplayFor(modelItem => item.id)</td>
+                <td>@Html.DisplayFor(modelItem => item.user_id)</td>
+                <td>@Html.DisplayFor(modelItem => item.message)</td>
+                <td>@(item.is_read == true ? "Sí" : "No")</td>
+                <td>@(item.created_at.HasValue ? item.created_at.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.id }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.id }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.id })
+                </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay registros para mostrar.</div>
+}

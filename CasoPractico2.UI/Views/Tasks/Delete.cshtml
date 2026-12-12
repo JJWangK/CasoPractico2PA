@@ -1,0 +1,33 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Operaciones.TaskDto
+
+@{
+    ViewBag.Title = "Eliminar tarea";
+}
+
+<h2>Eliminar tarea</h2>
+
+<div class="alert alert-danger">¿Está seguro que desea eliminar esta tarea? Solo se pueden eliminar tareas en estado new.</div>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ProductName)</dt>
+        <dd class="col-sm-9">@Model.ProductName</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+        <dd class="col-sm-9">@Model.CategoryName</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SupplierName)</dt>
+        <dd class="col-sm-9">@Model.SupplierName</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
+        <dd class="col-sm-9">@Model.Status</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

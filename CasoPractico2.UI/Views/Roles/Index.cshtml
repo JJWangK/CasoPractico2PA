@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CasoPractico2.Abstracciones.Modelos.Seguridad.RoleDto>
+
+@{
+    ViewBag.Title = "Roles";
+}
+
+<h2>Roles</h2>
+
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Crear nuevo", "Create", null, new { @class = "btn btn-primary" })
+    }
+</p>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.RoleID)</th>
+                <th>@Html.DisplayNameFor(model => model.RoleName)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                <td>@Html.DisplayFor(modelItem => item.RoleID)</td>
+                <td>@Html.DisplayFor(modelItem => item.RoleName)</td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.RoleID }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.RoleID }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.RoleID })
+                </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay registros para mostrar.</div>
+}

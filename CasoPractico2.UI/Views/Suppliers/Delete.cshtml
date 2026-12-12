@@ -1,0 +1,42 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Catalogo.SupplierDto
+
+@{
+    ViewBag.Title = "Eliminar Proveedores";
+}
+
+<h2>Eliminar</h2>
+
+<div class="alert alert-danger">¿Está seguro que desea eliminar este registro?</div>
+
+<div>
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.SupplierID)</dt>
+        <dd>@Html.DisplayFor(model => model.SupplierID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.SupplierName)</dt>
+        <dd>@Html.DisplayFor(model => model.SupplierName)</dd>
+        <dt>@Html.DisplayNameFor(model => model.ContactName)</dt>
+        <dd>@Html.DisplayFor(model => model.ContactName)</dd>
+        <dt>@Html.DisplayNameFor(model => model.ContactTitle)</dt>
+        <dd>@Html.DisplayFor(model => model.ContactTitle)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Phone)</dt>
+        <dd>@Html.DisplayFor(model => model.Phone)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Address)</dt>
+        <dd>@Html.DisplayFor(model => model.Address)</dd>
+        <dt>@Html.DisplayNameFor(model => model.City)</dt>
+        <dd>@Html.DisplayFor(model => model.City)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Country)</dt>
+        <dd>@Html.DisplayFor(model => model.Country)</dd>
+        <dt>@Html.DisplayNameFor(model => model.LastModified)</dt>
+        <dd>@(Model.LastModified.HasValue ? Model.LastModified.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.ModifiedBy)</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.SupplierID)
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

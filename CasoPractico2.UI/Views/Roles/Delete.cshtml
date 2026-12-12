@@ -1,0 +1,26 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.RoleDto
+
+@{
+    ViewBag.Title = "Eliminar Roles";
+}
+
+<h2>Eliminar</h2>
+
+<div class="alert alert-danger">¿Está seguro que desea eliminar este registro?</div>
+
+<div>
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.RoleID)</dt>
+        <dd>@Html.DisplayFor(model => model.RoleID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.RoleName)</dt>
+        <dd>@Html.DisplayFor(model => model.RoleName)</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.RoleID)
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

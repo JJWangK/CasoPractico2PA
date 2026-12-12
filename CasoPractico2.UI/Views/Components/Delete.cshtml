@@ -1,0 +1,28 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Inventario.ComponentDto
+
+@{
+    ViewBag.Title = "Eliminar Componentes";
+}
+
+<h2>Eliminar</h2>
+
+<div class="alert alert-danger">¿Está seguro que desea eliminar este registro?</div>
+
+<div>
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.ID)</dt>
+        <dd>@Html.DisplayFor(model => model.ID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.name)</dt>
+        <dd>@Html.DisplayFor(model => model.name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.content)</dt>
+        <dd>@Html.DisplayFor(model => model.content)</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.ID)
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

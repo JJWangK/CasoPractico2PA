@@ -1,0 +1,42 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.UserDto
+
+@{
+    ViewBag.Title = "Eliminar Usuarios";
+}
+
+<h2>Eliminar</h2>
+
+<div class="alert alert-danger">¿Está seguro que desea eliminar este registro?</div>
+
+<div>
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.UserID)</dt>
+        <dd>@Html.DisplayFor(model => model.UserID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Username)</dt>
+        <dd>@Html.DisplayFor(model => model.Username)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Email)</dt>
+        <dd>@Html.DisplayFor(model => model.Email)</dd>
+        <dt>@Html.DisplayNameFor(model => model.PasswordHash)</dt>
+        <dd>@Html.DisplayFor(model => model.PasswordHash)</dd>
+        <dt>@Html.DisplayNameFor(model => model.RoleID)</dt>
+        <dd>@Html.DisplayFor(model => model.RoleID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.IsActive)</dt>
+        <dd>@(Model.IsActive == true ? "Sí" : "No")</dd>
+        <dt>@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+        <dd>@(Model.CreatedAt.HasValue ? Model.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.LastModified)</dt>
+        <dd>@(Model.LastModified.HasValue ? Model.LastModified.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.ModifiedBy)</dd>
+        <dt>@Html.DisplayNameFor(model => model.LastModifiedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.LastModifiedBy)</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.UserID)
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

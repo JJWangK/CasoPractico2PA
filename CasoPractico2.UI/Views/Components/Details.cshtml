@@ -1,0 +1,27 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Inventario.ComponentDto
+
+@{
+    ViewBag.Title = "Detalles de Componentes";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Componentes</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.ID)</dt>
+        <dd>@Model.ID.ToString("N2")</dd>
+        <dt>@Html.DisplayNameFor(model => model.name)</dt>
+        <dd>@Html.DisplayFor(model => model.name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.content)</dt>
+        <dd>@Html.DisplayFor(model => model.content)</dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Editar", "Edit", new { id = Model.ID }, new { @class = "btn btn-warning" })
+    }
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

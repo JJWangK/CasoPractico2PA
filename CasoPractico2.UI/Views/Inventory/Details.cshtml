@@ -1,0 +1,35 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Inventario.InventoryDto
+
+@{
+    ViewBag.Title = "Detalles de Inventario";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Inventario</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.InventoryID)</dt>
+        <dd>@Html.DisplayFor(model => model.InventoryID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.ProductId)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductId)</dd>
+        <dt>@Html.DisplayNameFor(model => model.UnitPrice)</dt>
+        <dd>@(Model.UnitPrice.HasValue ? Model.UnitPrice.Value.ToString("N2") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.UnitsInStock)</dt>
+        <dd>@Html.DisplayFor(model => model.UnitsInStock)</dd>
+        <dt>@Html.DisplayNameFor(model => model.DateAdded)</dt>
+        <dd>@(Model.DateAdded.HasValue ? Model.DateAdded.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.LastUpdated)</dt>
+        <dd>@(Model.LastUpdated.HasValue ? Model.LastUpdated.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.ModifiedBy)</dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Editar", "Edit", new { id = Model.InventoryID }, new { @class = "btn btn-warning" })
+    }
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

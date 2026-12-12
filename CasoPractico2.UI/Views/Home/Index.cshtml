@@ -1,0 +1,67 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<div class="jumbotron mt-4">
+    <h1 class="display-5">ProductDB</h1>
+    <p class="lead">
+        Sistema de administración de productos, inventario, proveedores y tareas.
+        Proyecto MVC por capas: Abstracciones (DTO e interfaces), Acceso a Datos, Lógica de Negocio y UI.
+    </p>
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <p>
+            @Html.ActionLink("Iniciar sesión", "Login", "Account", new { area = "" }, new { @class = "btn btn-primary btn-lg" })
+            @Html.ActionLink("Registrarse", "Register", "Account", new { area = "" }, new { @class = "btn btn-secondary btn-lg" })
+        </p>
+    }
+</div>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <h3 class="mt-4">Módulos</h3>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Catálogo</h5>
+                    <p class="card-text">Productos, categorías y proveedores.</p>
+                    @Html.ActionLink("Productos", "Index", "Products", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Categorías", "Index", "Categories", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Proveedores", "Index", "Suppliers", new { area = "" }, new { @class = "card-link" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Inventario</h5>
+                    <p class="card-text">Existencias, precios y componentes.</p>
+                    @Html.ActionLink("Inventario", "Index", "Inventory", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Componentes", "Index", "Components", new { area = "" }, new { @class = "card-link" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Operaciones</h5>
+                    <p class="card-text">Tareas y notificaciones del sistema.</p>
+                    @Html.ActionLink("Tareas", "Index", "Tasks", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Notificaciones", "Index", "Notifications", new { area = "" }, new { @class = "card-link" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Seguridad</h5>
+                    <p class="card-text">Usuarios, roles y acciones.</p>
+                    @Html.ActionLink("Usuarios", "Index", "Users", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Roles", "Index", "Roles", new { area = "" }, new { @class = "card-link" })
+                    @Html.ActionLink("Usuarios del sistema", "Index", "SystemUsers", new { area = "" }, new { @class = "card-link" })
+                </div>
+            </div>
+        </div>
+    </div>
+}

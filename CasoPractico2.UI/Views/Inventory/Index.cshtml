@@ -1,0 +1,54 @@
+﻿@model IEnumerable<CasoPractico2.Abstracciones.Modelos.Inventario.InventoryDto>
+
+@{
+    ViewBag.Title = "Inventario";
+}
+
+<h2>Inventario</h2>
+
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Crear nuevo", "Create", null, new { @class = "btn btn-primary" })
+    }
+</p>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.InventoryID)</th>
+                <th>@Html.DisplayNameFor(model => model.ProductId)</th>
+                <th>@Html.DisplayNameFor(model => model.UnitPrice)</th>
+                <th>@Html.DisplayNameFor(model => model.UnitsInStock)</th>
+                <th>@Html.DisplayNameFor(model => model.DateAdded)</th>
+                <th>@Html.DisplayNameFor(model => model.LastUpdated)</th>
+                <th>@Html.DisplayNameFor(model => model.ModifiedBy)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                <td>@Html.DisplayFor(modelItem => item.InventoryID)</td>
+                <td>@Html.DisplayFor(modelItem => item.ProductId)</td>
+                <td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("N2") : "")</td>
+                <td>@Html.DisplayFor(modelItem => item.UnitsInStock)</td>
+                <td>@(item.DateAdded.HasValue ? item.DateAdded.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                <td>@(item.LastUpdated.HasValue ? item.LastUpdated.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                <td>@Html.DisplayFor(modelItem => item.ModifiedBy)</td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.InventoryID }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.InventoryID }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.InventoryID })
+                </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay registros para mostrar.</div>
+}

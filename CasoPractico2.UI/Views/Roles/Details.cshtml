@@ -1,0 +1,25 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.RoleDto
+
+@{
+    ViewBag.Title = "Detalles de Roles";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Roles</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.RoleID)</dt>
+        <dd>@Html.DisplayFor(model => model.RoleID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.RoleName)</dt>
+        <dd>@Html.DisplayFor(model => model.RoleName)</dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Editar", "Edit", new { id = Model.RoleID }, new { @class = "btn btn-warning" })
+    }
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

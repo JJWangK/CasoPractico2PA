@@ -1,0 +1,41 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Catalogo.ProductDto
+
+@{
+    ViewBag.Title = "Detalles de Productos";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Productos</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.ProductID)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.ProductName)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductName)</dd>
+        <dt>@Html.DisplayNameFor(model => model.CategoryID)</dt>
+        <dd>@Html.DisplayFor(model => model.CategoryID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.SupplierID)</dt>
+        <dd>@Html.DisplayFor(model => model.SupplierID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.InventoryID)</dt>
+        <dd>@Html.DisplayFor(model => model.InventoryID)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Description)</dt>
+        <dd>@Html.DisplayFor(model => model.Description)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Rating)</dt>
+        <dd>@(Model.Rating.HasValue ? Model.Rating.Value.ToString("N2") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.LastModified)</dt>
+        <dd>@(Model.LastModified.HasValue ? Model.LastModified.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.ModifiedBy)</dd>
+        <dt>@Html.DisplayNameFor(model => model.CreatedBy)</dt>
+        <dd>@Html.DisplayFor(model => model.CreatedBy)</dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
+    {
+        @Html.ActionLink("Editar", "Edit", new { id = Model.ProductID }, new { @class = "btn btn-warning" })
+    }
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

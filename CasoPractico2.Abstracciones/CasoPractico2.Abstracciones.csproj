@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-0001-4A01-9A01-000000000001}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CasoPractico2.Abstracciones</RootNamespace>
+    <AssemblyName>CasoPractico2.Abstracciones</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccesoADatos\Catalogo\ICategoryAD.cs" />
+    <Compile Include="AccesoADatos\Catalogo\IProductAD.cs" />
+    <Compile Include="AccesoADatos\Catalogo\ISupplierAD.cs" />
+    <Compile Include="AccesoADatos\Inventario\IComponentAD.cs" />
+    <Compile Include="AccesoADatos\Inventario\IInventoryAD.cs" />
+    <Compile Include="AccesoADatos\Operaciones\INotificationAD.cs" />
+    <Compile Include="AccesoADatos\Operaciones\IProductoFactoryAD.cs" />
+    <Compile Include="AccesoADatos\Operaciones\ITaskAD.cs" />
+    <Compile Include="AccesoADatos\Seguridad\IRoleAD.cs" />
+    <Compile Include="AccesoADatos\Seguridad\IUserAD.cs" />
+    <Compile Include="AccesoADatos\Seguridad\IUserActionAD.cs" />
+    <Compile Include="AccesoADatos\Seguridad\IUserRoleAD.cs" />
+    <Compile Include="LogicaDeNegocio\Catalogo\ICategoryLN.cs" />
+    <Compile Include="LogicaDeNegocio\Catalogo\IProductLN.cs" />
+    <Compile Include="LogicaDeNegocio\Catalogo\ISupplierLN.cs" />
+    <Compile Include="LogicaDeNegocio\General\Fechas\IFechasLN.cs" />
+    <Compile Include="LogicaDeNegocio\Inventario\IComponentLN.cs" />
+    <Compile Include="LogicaDeNegocio\Inventario\IInventoryLN.cs" />
+    <Compile Include="LogicaDeNegocio\Operaciones\INotificationLN.cs" />
+    <Compile Include="LogicaDeNegocio\Operaciones\IProductoFactoryLN.cs" />
+    <Compile Include="LogicaDeNegocio\Operaciones\ITaskLN.cs" />
+    <Compile Include="LogicaDeNegocio\Seguridad\IRoleLN.cs" />
+    <Compile Include="LogicaDeNegocio\Seguridad\IUserActionLN.cs" />
+    <Compile Include="LogicaDeNegocio\Seguridad\IUserLN.cs" />
+    <Compile Include="LogicaDeNegocio\Seguridad\IUserRoleLN.cs" />
+    <Compile Include="Modelos\Catalogo\CategoryDto.cs" />
+    <Compile Include="Modelos\Catalogo\ProductDto.cs" />
+    <Compile Include="Modelos\Catalogo\SupplierDto.cs" />
+    <Compile Include="Modelos\Inventario\ComponentDto.cs" />
+    <Compile Include="Modelos\Inventario\InventoryDto.cs" />
+    <Compile Include="Modelos\Operaciones\NotificationDto.cs" />
+    <Compile Include="Modelos\Operaciones\ProductoCreacionDto.cs" />
+    <Compile Include="Modelos\Operaciones\ResultadoProductoDto.cs" />
+    <Compile Include="Modelos\Operaciones\TaskDto.cs" />
+    <Compile Include="Modelos\Seguridad\RoleDto.cs" />
+    <Compile Include="Modelos\Seguridad\SystemUserDto.cs" />
+    <Compile Include="Modelos\Seguridad\UserActionDto.cs" />
+    <Compile Include="Modelos\Seguridad\UserDto.cs" />
+    <Compile Include="Modelos\Seguridad\UserRoleDto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

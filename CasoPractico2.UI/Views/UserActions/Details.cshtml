@@ -1,0 +1,23 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.UserActionDto
+
+@{
+    ViewBag.Title = "Detalles de Acciones de usuario";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Acciones de usuario</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd>@(Model.Id.HasValue ? Model.Id.Value.ToString("N2") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Description)</dt>
+        <dd>@Html.DisplayFor(model => model.Description)</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

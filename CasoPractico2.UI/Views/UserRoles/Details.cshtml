@@ -1,0 +1,23 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Seguridad.UserRoleDto
+
+@{
+    ViewBag.Title = "Detalles de Roles de usuario";
+}
+
+<h2>Detalles</h2>
+
+<div>
+    <h4>Roles de usuario</h4>
+    <hr />
+    <dl class="row">
+        <dt>@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd>@(Model.Id.HasValue ? Model.Id.Value.ToString("N2") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.RoldID)</dt>
+        <dd>@(Model.RoldID.HasValue ? Model.RoldID.Value.ToString("N2") : "")</dd>
+        <dt>@Html.DisplayNameFor(model => model.UserID)</dt>
+        <dd>@(Model.UserID.HasValue ? Model.UserID.Value.ToString("N2") : "")</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

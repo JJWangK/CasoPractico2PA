@@ -1,0 +1,41 @@
+﻿@model CasoPractico2.Abstracciones.Modelos.Operaciones.NotificationDto
+
+@{
+    ViewBag.Title = "Editar Notificaciones";
+}
+
+<h2>Editar</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="row">
+        <div class="col-md-8">
+    <div class="mb-3">
+        @Html.LabelFor(model => model.user_id, new { @class = "form-label" })
+        @Html.DropDownListFor(model => model.user_id, (SelectList)ViewBag.user_id, "-- Seleccione --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.user_id, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(model => model.message, new { @class = "form-label" })
+        @Html.EditorFor(model => model.message, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.message, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        <div class="form-check">
+            @Html.CheckBox("is_read", Model.is_read ?? false, new { @class = "form-check-input" })
+            @Html.LabelFor(model => model.is_read, new { @class = "form-check-label" })
+        </div>
+        @Html.ValidationMessageFor(model => model.is_read, "", new { @class = "text-danger" })
+    </div>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

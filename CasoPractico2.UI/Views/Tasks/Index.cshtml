@@ -1,0 +1,107 @@
+﻿@model IEnumerable<CasoPractico2.Abstracciones.Modelos.Operaciones.TaskDto>
+
+@{
+    ViewBag.Title = "Tareas";
+    bool puedeGestionar = User.IsInRole("Administrator") || User.IsInRole("Manager");
+}
+
+<h2>Tareas en segundo plano</h2>
+
+<p>
+    @if (puedeGestionar)
+    {
+        @Html.ActionLink("Crear nuevo", "Create", null, new { @class = "btn btn-primary" })
+    }
+    <span class="text-muted ms-2">La lista se actualiza cada 10 segundos.</span>
+</p>
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Id)</th>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.ProductName)</th>
+                <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
+                <th>@Html.DisplayNameFor(model => model.SupplierName)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+                <th>@Html.DisplayNameFor(model => model.LastModified)</th>
+                <th>@Html.DisplayNameFor(model => model.ErrorMessage)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr data-task-id="@item.Id">
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.SupplierName</td>
+                    <td>
+                        <span class="badge task-status @ObtenerClaseEstado(item.Status)">@item.Status</span>
+                    </td>
+                    <td>@(item.CreatedAt.HasValue ? item.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm:ss") : "")</td>
+                    <td class="task-lastmodified">@(item.LastModified.HasValue ? item.LastModified.Value.ToString("dd/MM/yyyy HH:mm:ss") : "")</td>
+                    <td class="task-error">@item.ErrorMessage</td>
+                    <td>
+                        @Html.ActionLink("Detalles", "Details", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-secondary" })
+                        @if (puedeGestionar && item.Status == "new")
+                        {
+                            @Html.ActionLink("Editar", "Edit", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-primary" })
+                            @Html.ActionLink("Eliminar", "Delete", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-danger" })
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@functions {
+    private string ObtenerClaseEstado(string estado)
+    {
+        switch ((estado ?? string.Empty).ToLowerInvariant())
+        {
+            case "completed":
+                return "bg-success";
+            case "error":
+                return "bg-danger";
+            case "in progress":
+                return "bg-warning text-dark";
+            default:
+                return "bg-secondary";
+        }
+    }
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            var urlEstados = '@Url.Action("Estados", "Tasks")';
+            function refrescar() {
+                $.getJSON(urlEstados, function (data) {
+                    data.forEach(function (t) {
+                        var fila = document.querySelector('tr[data-task-id="' + t.Id + '"]');
+                        if (!fila) return;
+                        var estado = fila.querySelector('.task-status');
+                        if (estado) {
+                            estado.textContent = t.Status || '';
+                            estado.className = 'badge task-status ' + (t.StatusClass || 'bg-secondary');
+                        }
+                        var fecha = fila.querySelector('.task-lastmodified');
+                        if (fecha) {
+                            fecha.textContent = t.LastModified || '';
+                        }
+                        var error = fila.querySelector('.task-error');
+                        if (error) {
+                            error.textContent = t.ErrorMessage || '';
+                        }
+                    });
+                });
+            }
+            setInterval(refrescar, 10000);
+        })();
+    </script>
+}
